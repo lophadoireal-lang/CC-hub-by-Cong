@@ -2,7 +2,7 @@ local AuthorName = (getgenv and getgenv().AuthorName) or "hyperos_2.0"
 
 local LoadStart = tick()
 -- ============================================================
--- Thư viện nhúng sẵn (trước đây tải từ GitHub, repo đã bị xoá nên script không chạy)
+-- Embedded UI Library (Previously loaded from GitHub)
 -- ============================================================
 local Embedded = {}
 
@@ -51,10 +51,10 @@ local PLACEHOLDER_COL  = Color3.fromRGB(100, 105, 115)
 local NOTIF_TEXT       = Color3.fromRGB(165, 170, 182)
 
 local NOTIFY_TYPES = {
-    info    = { Icon = "ℹ", TitleKey = "n_info" },
-    success = { Color = Color3.fromRGB(80, 220, 120), Icon = "✔", TitleKey = "n_success" },
-    warning = { Color = Color3.fromRGB(255, 190, 60), Icon = "⚠", TitleKey = "n_warning" },
-    error   = { Color = Color3.fromRGB(255, 85, 85),  Icon = "✖", TitleKey = "n_error" },
+    info    = { Icon = "i", TitleKey = "n_info" },
+    success = { Color = Color3.fromRGB(80, 220, 120), Icon = "v", TitleKey = "n_success" },
+    warning = { Color = Color3.fromRGB(255, 190, 60), Icon = "!", TitleKey = "n_warning" },
+    error   = { Color = Color3.fromRGB(255, 85, 85),  Icon = "x", TitleKey = "n_error" },
 }
 
 local DEFAULT_SOUNDS = {
@@ -605,4 +605,5 @@ local function Skin(role, parts)
         local entry = { role = role, parts = parts }
         SkinEntries[root] = entry
         root.Destroying:Connect(function() SkinEntries[root] = nil end)
-   
+        SkinApply(entry)
+    end
